@@ -1,229 +1,134 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-
-  <title>Aizza Environment Monitor - ACTIVITY 7</title>
-
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aizza - Activity 7 Monitoring System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-
 <body>
-  <main class="container">
 
-    <!-- HEADER -->
-    <header class="header">
-      <div>
-        <p class="eyebrow">REALTIME MONITOR</p>
-        <h1>Aizza Environment Monitor</h1>
-        <p class="subtitle">DHT11 + PIR + TWO INDEPENDENT LEDs</p>
-      </div>
+<header class="header">
+  <div>
+    <h1>Aizza Monitoring System</h1>
+    <p>DHT11 Temperature, Humidity and PIR Motion Detection</p>
+  </div>
+  <a href="wifi.html" class="wifi-link">WiFi Information</a>
+</header>
 
-      <div class="status-wrapper">
-        <span id="firebaseStatusDot" class="status-dot"></span>
-        <span id="firebaseStatus">CONNECTING</span>
-      </div>
-    </header>
+<main class="container">
+  <div class="dashboard-layout">
 
-    <!-- CURRENT SENSOR VALUES -->
-    <section class="current-section">
+    <div class="main-content">
+      <section class="status-panel">
+        <h2>Live Sensor Monitoring</h2>
+        <p id="connectionStatus">Connecting to Firebase...</p>
+      </section>
 
-      <div class="sensor-card">
-        <p class="label">TEMPERATURE</p>
-        <h2 id="currentTemperature">-- °C</h2>
-      </div>
+      <section class="panel motion-panel">
+        <h2>PIR Motion Detection</h2>
+        <div class="motion-display">
+          <span class="motion-icon">🚶</span>
+          <span id="motionStatus" class="motion-status motion-inactive">NO MOTION</span>
+        </div>
+        <p class="motion-description">
+          Both LEDs automatically turn ON when motion is detected.
+          They return to their manual settings when motion stops.
+        </p>
+      </section>
 
-      <div class="sensor-card">
-        <p class="label">HUMIDITY</p>
-        <h2 id="currentHumidity">-- %</h2>
-      </div>
-
-    </section>
-
-    <!-- SENSOR GRAPH -->
-    <section class="card">
-
-      <div class="section-header">
-        <div>
-          <p class="label">SENSOR GRAPH</p>
-          <h2>Temperature &amp; Humidity</h2>
+      <section class="sensor-grid">
+        <div class="sensor-card temperature">
+          <h3>Temperature</h3>
+          <div class="reading">
+            <span id="temperature">--</span>
+            <span class="unit">°C</span>
+          </div>
+          <p>Current Temperature</p>
         </div>
 
-        <select id="graphDate">
-          <option value="">Select Date</option>
-        </select>
-      </div>
+        <div class="sensor-card humidity">
+          <h3>Humidity</h3>
+          <div class="reading">
+            <span id="humidity">--</span>
+            <span class="unit">%</span>
+          </div>
+          <p>Current Humidity</p>
+        </div>
+      </section>
 
-      <div class="chart-container">
+      <section class="panel">
+        <h2>Temperature and Humidity Graph</h2>
+        <label for="graphDate">Select Date:</label>
+        <input type="date" id="graphDate">
         <canvas id="sensorChart"></canvas>
-      </div>
+      </section>
 
-    </section>
-
-    <!-- DEVICE CONTROL -->
-    <section class="card">
-
-      <div class="relay-header">
-        <div>
-          <p class="label">DEVICE CONTROL</p>
-          <h2>LED Controls</h2>
-        </div>
-
-        <p class="relay-note">Live status from ESP32</p>
-      </div>
-
-      <div class="relay-grid">
-
-        <!-- LED 1 -->
-        <article class="relay-card">
-
-          <div class="relay-title">
-            <h3>LED 1</h3>
-            <span id="led1Status" class="relay-status is-off">OFF</span>
-          </div>
-
-          <div class="relay-actions">
-            <button id="led1On" class="control-button">
-              TURN ON
-            </button>
-
-            <button id="led1Off" class="control-button secondary">
-              TURN OFF
-            </button>
-          </div>
-
-        </article>
-
-        <!-- LED 2 -->
-        <article class="relay-card">
-
-          <div class="relay-title">
-            <h3>LED 2</h3>
-            <span id="led2Status" class="relay-status is-off">OFF</span>
-          </div>
-
-          <div class="relay-actions">
-            <button id="led2On" class="control-button">
-              TURN ON
-            </button>
-
-            <button id="led2Off" class="control-button secondary">
-              TURN OFF
-            </button>
-          </div>
-
-        </article>
-
-      </div>
-
-      <!-- PIR STATUS -->
-      <div class="motion-section">
-
-        <div class="motion-info">
-          <p class="label">MOTION SENSOR</p>
-          <h3>PIR Detection Status</h3>
-        </div>
-
-        <span id="motionStatus" class="relay-status is-off">
-          NO MOTION
-        </span>
-
-      </div>
-
-      <p class="motion-note">
-        When motion is detected, both LEDs turn ON automatically.
-      </p>
-
-    </section>
-
-    <!-- SENSOR HISTORY -->
-    <section class="card">
-
-      <div class="history-header">
-        <div>
-          <p class="label">SENSOR HISTORY</p>
-          <h2>Recorded Data</h2>
-        </div>
-
-        <button id="toggleHistory" class="black-button">
-          SHOW HISTORY
-        </button>
-      </div>
-
-      <div id="historyContent" class="hidden">
-
-        <div class="history-controls">
-
-          <label for="historyDate">SELECT DATE</label>
-
-          <select id="historyDate">
-            <option value="">Select Date</option>
-          </select>
-
-          <span id="recordCount">0 records</span>
-
-        </div>
-
-        <div class="table-container">
-
+      <section class="panel">
+        <h2>Sensor History</h2>
+        <label for="historyDate">Select Date:</label>
+        <input type="date" id="historyDate">
+        <div class="table-wrapper">
           <table>
             <thead>
               <tr>
-                <th>TIME</th>
-                <th>TEMPERATURE</th>
-                <th>HUMIDITY</th>
+                <th>Time</th>
+                <th>Temperature (°C)</th>
+                <th>Humidity (%)</th>
               </tr>
             </thead>
-
-            <tbody id="historyTableBody">
-              <tr>
-                <td colspan="3" class="empty">
-                  Waiting for sensor records...
-                </td>
-              </tr>
+            <tbody id="historyTable">
+              <tr><td colspan="3">Loading records...</td></tr>
             </tbody>
           </table>
-
         </div>
-      </div>
-
-    </section>
-
-    <!-- WIFI MANAGER -->
-    <section class="card wifi-section">
-
-      <p class="label">ESP32 CONFIGURATION</p>
-
-      <h2>WiFi Manager</h2>
-
-      <p>
-        Configure the WiFi connection of the Aizza ESP32 environment monitor.
-      </p>
-
-      <a href="/change-wifi" class="black-button">
-        CHANGE WIFI
-      </a>
-
-    </section>
-
-    <!-- MESSAGE -->
-    <div id="message" class="message">
-      System ready.
+      </section>
     </div>
 
-    <!-- FOOTER -->
-    <footer>
-      <span>AIZZA ENVIRONMENT MONITOR</span>
-      <span>•</span>
-      <span>ESP32 + FIREBASE</span>
-    </footer>
+    <aside class="sidebar">
+      <section class="panel led-section">
+        <h2>LED Control</h2>
+        <p class="led-description">
+          Control each LED independently using the website.
+        </p>
 
-  </main>
+        <div class="led-grid">
+          <div class="led-card">
+            <div class="led-icon">💡</div>
+            <h3>LED 1</h3>
+            <p>GPIO 25</p>
+            <span id="led1Status" class="led-status off">OFF</span>
+            <p id="led1Manual" class="manual-status">Manual Setting: OFF</p>
+            <button id="led1Button" onclick="toggleLed(1)">Turn Manual ON</button>
+          </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script type="module" src="app.js"></script>
+          <div class="led-card">
+            <div class="led-icon">💡</div>
+            <h3>LED 2</h3>
+            <p>GPIO 26</p>
+            <span id="led2Status" class="led-status off">OFF</span>
+            <p id="led2Manual" class="manual-status">Manual Setting: OFF</p>
+            <button id="led2Button" onclick="toggleLed(2)">Turn Manual ON</button>
+          </div>
+        </div>
 
+        <p id="ledMessage"></p>
+        <div class="control-note">
+          <strong>Automatic Mode:</strong>
+          When the PIR detects motion, both LEDs turn ON.
+          When there is no motion, each LED follows its own manual setting.
+        </div>
+      </section>
+    </aside>
+
+  </div>
+</main>
+
+<footer>
+  <p>Aizza Monitoring System | ESP32 Activity 7</p>
+</footer>
+
+<script type="module" src="app.js"></script>
 </body>
 </html>

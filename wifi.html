@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aizza ESP32 WiFi Manager</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #f8dce7, #f9d8c7, #e5dcf7);
+      font-family: 'DM Sans', Arial, sans-serif;
+      color: #40333a;
+    }
+    .container {
+      width: 100%;
+      max-width: 440px;
+      background: #fff9f2;
+      padding: 35px 28px;
+      border: 1px solid #eadde2;
+      border-radius: 22px;
+      box-shadow: 0 14px 35px rgba(116, 75, 91, 0.13);
+      text-align: center;
+    }
+    .wifi-icon { font-size: 55px; margin-bottom: 12px; }
+    h1 {
+      color: #b94f76;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: #8e7d85;
+      font-size: 14px;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    .input-group { text-align: left; margin-bottom: 18px; }
+    label {
+      display: block;
+      color: #9d526f;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #e7c4d1;
+      border-radius: 11px;
+      outline: none;
+      font-size: 15px;
+      background: #fff;
+      color: #40333a;
+      font-family: inherit;
+    }
+    input:focus {
+      border-color: #d86b91;
+      box-shadow: 0 0 0 3px rgba(216, 107, 145, 0.13);
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 999px;
+      background: #d86b91;
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.25s;
+    }
+    button:hover { background: #b94f76; transform: translateY(-2px); }
+    .info {
+      margin-top: 25px;
+      padding: 16px;
+      background: #f8e8ee;
+      border-radius: 13px;
+      color: #785365;
+      font-size: 13px;
+      line-height: 1.8;
+      text-align: left;
+    }
+    .footer { margin-top: 22px; color: #a18f97; font-size: 12px; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="wifi-icon">📶</div>
+    <h1>ESP32 WiFi Manager</h1>
+    <p class="subtitle">
+      Welcome to Aizza's ESP32 WiFi Configuration<br>
+      Please enter your WiFi credentials below.
+    </p>
+
+    <form action="/save" method="POST">
+      <div class="input-group">
+        <label for="ssid">WiFi Network Name (SSID)</label>
+        <input type="text" id="ssid" name="ssid" placeholder="Enter your WiFi name" required>
+      </div>
+      <div class="input-group">
+        <label for="pass">WiFi Password</label>
+        <input type="password" id="pass" name="pass" placeholder="Enter your WiFi password" required>
+      </div>
+      <button type="submit">Save &amp; Connect</button>
+    </form>
+
+    <div class="info">
+      <strong>How it works:</strong><br>
+      1. Enter your WiFi network name.<br>
+      2. Enter your WiFi password.<br>
+      3. Click Save &amp; Connect.<br>
+      4. Wait for the ESP32 to restart and connect.
+    </div>
+
+    <div class="footer">
+      ESP32 DHT11 Firebase Monitor<br>
+      Designed for Aizza
+    </div>
+  </div>
+</body>
+</html>
